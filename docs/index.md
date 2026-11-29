@@ -5,7 +5,7 @@ MAGCODE: models for calculating magnetic fields and interactions
 This repository contains code originally written for my PhD for calculating the forces
 (and stiffnesses) between permanent magnets and arrays of magnets.
 
-The GitHub repository for this code is located at: <https://github.com/wspr/magcode>
+The GitHub repository for this code is located at: <https://github.com/aumag/magcode>
 
 It has been originally written in Matlab and a little Mathematica,
 and I plan on adding translations into other programming languages as time permits.

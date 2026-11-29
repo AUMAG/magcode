@@ -8,7 +8,7 @@
 (*A collection of functions for calculating the force between magnets and coil/magnet systems.*)
 (**)
 (*Please report problems and suggestions at the GitHub issue tracker:  *)
-(*	http://github.com/wspr/magcode/issues*)
+(*	https://github.com/aumag/magcode/issues*)
 (**)
 (*Copyright 2010-2011*)
 (*Will Robertson*)

@@ -7,8 +7,7 @@ Public-facing documentation for this repository is located at: <http://aumag.git
 ## Development details
 
 * [![DOI](https://zenodo.org/badge/344445.svg)](https://zenodo.org/badge/latestdoi/344445)
-* [![Build Status](https://travis-ci.com/wspr/magcode.svg?branch=master)](https://travis-ci.com/wspr/magcode)
-* [![codecov](https://codecov.io/gh/wspr/magcode/branch/master/graph/badge.svg)](https://codecov.io/gh/wspr/magcode) (there appears to be a problem/bug in the code coverage calculation in Matlab)
+* [![MATLAB tests](https://github.com/aumag/magcode/actions/workflows/tests.yml/badge.svg)](https://github.com/aumag/magcode/actions/workflows/tests.yml)
 
 ## Citation and acknowledgement
 

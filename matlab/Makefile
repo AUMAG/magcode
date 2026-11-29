@@ -1,48 +1,32 @@
-
-help:
-	@echo 'This is the MAGCODE makefile.'
-	@echo 'The following targets are available to generate respectively:'
-	@echo '  '
-	@echo '     code - Matlab .m files and test suite'
-	@echo '      doc - documentation in PDF format'
-	@echo '      all - both of the above'
-	@echo '  '
-	@echo 'E.g., type `make all` to generate everything.'
+# MAGCODE makefile
+#
+#   make test  - run the test suite (requires `matlab` on the PATH)
+#   make doc   - typeset magcode-matlab.pdf from magcode-matlab.tex
+#   make clean - remove LaTeX auxiliary files
+#
+# The documentation reads the .m files directly (see \PrettyPrintFile in
+# the .tex source). It also needs the bibliography files journals.bib and
+# phd.bib, which are not part of this repository; place them on the BibTeX
+# search path before running `make doc`.
 
 Name = magcode-matlab
-Source  = $(Name).nw
-DocName = $(Name)
-Doc  = $(DocName).pdf
 
-Dir = /tmp/$(Name)
-TestDir = testsuite/
+.PHONY: help test doc clean
 
-Outputs = magnetforces.m multipoleforces.m
+help:
+	@echo 'Targets: test, doc, clean'
 
-TestNames = $(shell grep -o 'test.*\.m' magcode-matlab.nw | sort | uniq )
-Tests = $(addprefix $(TestDir),$(TestNames))
+test:
+	matlab -batch "runtestsuite"
 
-all: $(Outputs) $(Tests) $(Doc)
-code: $(Outputs) $(Tests)
-doc: $(Doc)
+doc: $(Name).pdf
 
-.PHONY: all code doc
+$(Name).pdf: $(Name).tex $(wildcard *.m) $(wildcard private/*.m)
+	pdflatex $(Name)
+	bibtex $(Name)
+	pdflatex $(Name)
+	pdflatex $(Name)
 
-$(Outputs):	$(Source)
-	notangle -R' $@ ' $< > $@
-
-$(Tests):	$(Source)
-	@mkdir -p testsuite
-	notangle -R' $(shell basename $@) ' $< > $@
-
-$(Doc):	$(Dir)/$(Source)
-	cd $(Dir); \
-	noweave -delay -index $(Source) > $(DocName).tex \
-		&& pdflatex $(DocName) \
-		&& bibtex $(DocName) \
-		&& pdflatex $(DocName)
-	cp $(Dir)/$(Doc) $@
-
-$(Dir)/$(Source): $(Source)
-	@mkdir -p $(Dir)
-	cp $< $@
+clean:
+	rm -f $(Name).aux $(Name).bbl $(Name).blg $(Name).log $(Name).out \
+	      $(Name).toc $(Name).run.xml $(Name)-blx.bib
