@@ -1,0 +1,28 @@
+name: MATLAB tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up MATLAB
+        uses: matlab-actions/setup-matlab@v2
+
+      - name: Run test suite
+        uses: matlab-actions/run-command@v2
+        with:
+          command: cd matlab; runtestsuite
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: matlab/coverage.xml
+          if-no-files-found: ignore

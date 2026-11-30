@@ -1,48 +1,39 @@
+# MAGCODE makefile
+#
+#   make test  - run the test suite (requires `matlab` on the PATH)
+#   make doc   - typeset magcode-matlab.pdf from magcode-matlab.tex
+#   make clean - remove LaTeX auxiliary files
+#
+# The documentation reads the .m files directly (see \PrettyPrintFile in
+# the .tex source). It also needs the bibliography files journals.bib and
+# phd.bib, which are not part of this repository; place them on the BibTeX
+# search path before running `make doc`.
+
+Name = magcode-matlab
+
+.PHONY: help test doc clean
 
 help:
 	@echo 'This is the MAGCODE makefile.'
-	@echo 'The following targets are available to generate respectively:'
+	@echo 'The following targets are available:'
 	@echo '  '
-	@echo '     code - Matlab .m files and test suite'
-	@echo '      doc - documentation in PDF format'
-	@echo '      all - both of the above'
+	@echo '     test - run the Matlab test suite (requires matlab on the PATH)'
+	@echo '      doc - documentation in PDF format (needs journals.bib and phd.bib)'
+	@echo '    clean - remove LaTeX auxiliary files'
 	@echo '  '
-	@echo 'E.g., type `make all` to generate everything.'
+	@echo 'E.g., type `make test` to run the test suite.'
 
-Name = magcode-matlab
-Source  = $(Name).nw
-DocName = $(Name)
-Doc  = $(DocName).pdf
+test:
+	matlab -batch "runtestsuite"
 
-Dir = /tmp/$(Name)
-TestDir = testsuite/
+doc: $(Name).pdf
 
-Outputs = magnetforces.m multipoleforces.m
+$(Name).pdf: $(Name).tex $(wildcard *.m) $(wildcard private/*.m)
+	pdflatex $(Name)
+	bibtex $(Name)
+	pdflatex $(Name)
+	pdflatex $(Name)
 
-TestNames = $(shell grep -o 'test.*\.m' magcode-matlab.nw | sort | uniq )
-Tests = $(addprefix $(TestDir),$(TestNames))
-
-all: $(Outputs) $(Tests) $(Doc)
-code: $(Outputs) $(Tests)
-doc: $(Doc)
-
-.PHONY: all code doc
-
-$(Outputs):	$(Source)
-	notangle -R' $@ ' $< > $@
-
-$(Tests):	$(Source)
-	@mkdir -p testsuite
-	notangle -R' $(shell basename $@) ' $< > $@
-
-$(Doc):	$(Dir)/$(Source)
-	cd $(Dir); \
-	noweave -delay -index $(Source) > $(DocName).tex \
-		&& pdflatex $(DocName) \
-		&& bibtex $(DocName) \
-		&& pdflatex $(DocName)
-	cp $(Dir)/$(Doc) $@
-
-$(Dir)/$(Source): $(Source)
-	@mkdir -p $(Dir)
-	cp $< $@
+clean:
+	rm -f $(Name).aux $(Name).bbl $(Name).blg $(Name).log $(Name).out \
+	      $(Name).toc $(Name).run.xml $(Name)-blx.bib
