@@ -14,7 +14,14 @@ Name = magcode-matlab
 .PHONY: help test doc clean
 
 help:
-	@echo 'Targets: test, doc, clean'
+	@echo 'This is the MAGCODE makefile.'
+	@echo 'The following targets are available:'
+	@echo '  '
+	@echo '     test - run the Matlab test suite (requires matlab on the PATH)'
+	@echo '      doc - documentation in PDF format (needs journals.bib and phd.bib)'
+	@echo '    clean - remove LaTeX auxiliary files'
+	@echo '  '
+	@echo 'E.g., type `make test` to run the test suite.'
 
 test:
 	matlab -batch "runtestsuite"
